@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Encryptor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <!-- <header>
+            <div class="badge">Applied Cryptography Project</div>
+            <h1>Simple Encryptor</h1>
+            <p class="author">Developed by: Gokul Singh</p>
+
+            
+        </header> -->
+
+        <!-- Main Card -->
+        <main class="card">
+            <!-- Mode Toggle Row -->
+            <div class="toggle-group">
+                <button id="btnEncryptMode" class="toggle-btn active" onclick="setMode('encrypt')">Encrypt String</button>
+                <button id="btnDecryptMode" class="toggle-btn" onclick="setMode('decrypt')">Decrypt String</button>
+            </div>
+
+            <!-- Algorithm Selection -->
+            <div class="form-group flex-row">
+                <label for="algoSelect">Algorithm:</label>
+                <select id="algoSelect" onchange="resetOutput()">
+                    <option value="aes">AES-256 (Robust Browser WebCrypto)</option>
+                    <option value="xor">XOR Cipher</option>
+                </select>
+            </div>
+
+            <!-- Secret Key with Random Generator -->
+            <div class="form-group">
+                <div class="input-header">
+                    <label for="secretKey">Secret Key:</label>
+                    <button type="button" class="link-btn" onclick="generateRandomKey()">Random Key</button>
+                </div>
+                <input type="text" id="secretKey" value="SimpleKey_123" placeholder="Enter a secret key..." oninput="resetOutput()">
+            </div>
+
+            <!-- Input Text Area -->
+            <div class="form-group">
+                <label id="inputLabel" for="textInput">Enter original text:</label>
+                <textarea id="textInput" placeholder="Type or paste your original text dataset here..." rows="5"></textarea>
+            </div>
+
+            <!-- Principal Action Button -->
+            <button id="processBtn" class="primary-btn" onclick="processText()">Encrypt Text</button>
+
+            <!-- Results Panel -->
+            <div id="resultsPanel" class="results-panel hidden">
+                <label for="textResult">Result output data:</label>
+                <textarea id="textResult" readonly></textarea>
+                
+                <div class="actions-group">
+                    <button class="action-btn blue-btn" onclick="copyResult()">Copy Output</button>
+                    <button class="action-btn gray-btn" onclick="downloadResult()">Download Output</button>
+                    <button class="action-btn red-btn" onclick="clearFields()">Clear Fields</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Notice -->
+        <footer>
+            <p>© Cryptography Project Submission - Gokul Singh</p>
+            <p>Stateless Client-side local execution inside browser memories.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
